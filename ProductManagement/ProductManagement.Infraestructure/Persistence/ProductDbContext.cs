@@ -26,6 +26,7 @@ namespace ProductManagement.Infraestructure.Persistence
                 entity.OwnsOne(e => e.Value, value =>
                 {
                     value.Property(x => x.Value).IsRequired();
+                    value.Property(x => x.Value).HasPrecision(18, 2);
                 });
             });
         }
