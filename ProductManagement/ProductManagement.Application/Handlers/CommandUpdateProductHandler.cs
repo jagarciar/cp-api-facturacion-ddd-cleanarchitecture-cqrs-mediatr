@@ -1,0 +1,27 @@
+﻿using AutoMapper;
+using ProductManagement.Application.Commands;
+using ProductManagement.Application.DTOs;
+using ProductManagement.Application.Interfaces;
+
+namespace ProductManagement.Application.Handlers
+{
+    public class CommandUpdateProductHandler
+    {
+        private readonly IProductRepository _productRepository;
+        private readonly IMapper _mapper;
+
+        public CommandUpdateProductHandler(IProductRepository productRepository, IMapper mapper)
+        {
+            _productRepository = productRepository;
+            _mapper = mapper;
+        }
+
+        public async Task<ProductResponse> Handle(CommandUpdateProduct command)
+        {
+            var product = _mapper.Map<ProductManagement.Domain.Entities.Product>(command);
+            var result = await _productRepository.UpdateProduct(product);
+            return _mapper.Map<ProductResponse>(result);
+        }
+
+    }
+}
