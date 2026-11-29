@@ -1,8 +1,10 @@
-﻿using ProductManagement.Application.Interfaces;
+﻿using MediatR;
+using ProductManagement.Application.Commands;
+using ProductManagement.Application.Interfaces;
 
 namespace ProductManagement.Application.Handlers
 {
-    public class CommandDeleteProductHandler
+    public class CommandDeleteProductHandler : IRequestHandler<CommandDeleteProduct, bool>
     {
         private readonly IProductRepository _productRepository;
 
@@ -11,9 +13,9 @@ namespace ProductManagement.Application.Handlers
             _productRepository = productRepository;
         }
 
-        public async Task<bool> Handle(Guid id)
+        public async Task<bool> Handle(CommandDeleteProduct command, CancellationToken cancellationToken)
         {
-            return await _productRepository.DeleteProduct(id);
+            return await _productRepository.DeleteProduct(command.Id);
         }
 
     }

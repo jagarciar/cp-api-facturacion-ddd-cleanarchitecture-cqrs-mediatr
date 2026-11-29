@@ -1,11 +1,12 @@
 ﻿using AutoMapper;
+using MediatR;
 using ProductManagement.Application.Commands;
 using ProductManagement.Application.DTOs;
 using ProductManagement.Application.Interfaces;
 
 namespace ProductManagement.Application.Handlers
 {
-    public class CommandCreateProductHandler
+    public class CommandCreateProductHandler : IRequestHandler<CommandCreateProduct, ProductResponse>
     {
         private readonly IProductRepository _productRepository;
         private readonly IMapper _mapper;
@@ -16,11 +17,12 @@ namespace ProductManagement.Application.Handlers
             _mapper = mapper;
         }
 
-        public async Task<ProductResponse> Handle(CommandCreateProduct command)
+        public async Task<ProductResponse> Handle(CommandCreateProduct command, CancellationToken cancellationToken)
         {
             var product = _mapper.Map<ProductManagement.Domain.Entities.Product>(command);
             var result = await _productRepository.CreateProduct(product);
             return _mapper.Map<ProductResponse>(result);
         }
+
     }
 }

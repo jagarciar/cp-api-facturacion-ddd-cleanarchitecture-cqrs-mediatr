@@ -1,4 +1,5 @@
 ﻿using AutoMapper;
+using MediatR;
 using ProductManagement.Application.Commands;
 using ProductManagement.Application.DTOs;
 using ProductManagement.Application.Exceptions;
@@ -6,7 +7,7 @@ using ProductManagement.Application.Interfaces;
 
 namespace ProductManagement.Application.Handlers
 {
-    public class CommandUpdateProductHandler
+    public class CommandUpdateProductHandler : IRequestHandler<CommandUpdateProduct, ProductResponse>
     {
         private readonly IProductRepository _productRepository;
         private readonly IMapper _mapper;
@@ -17,7 +18,7 @@ namespace ProductManagement.Application.Handlers
             _mapper = mapper;
         }
 
-        public async Task<ProductResponse> Handle(CommandUpdateProduct command)
+        public async Task<ProductResponse> Handle(CommandUpdateProduct command, CancellationToken cancellationToken)
         {
             var product = await _productRepository.GetProductById(command.Id);
             if (product == null)

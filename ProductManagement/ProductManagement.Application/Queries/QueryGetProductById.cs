@@ -5,6 +5,6 @@ namespace ProductManagement.Application.Queries
 {
     public record QueryGetProductById
     (
-        Guid id
+        Guid Id
     ): IRequest<ProductResponse>;
 }

@@ -1,10 +1,12 @@
 ﻿using AutoMapper;
+using MediatR;
 using ProductManagement.Application.DTOs;
 using ProductManagement.Application.Interfaces;
+using ProductManagement.Application.Queries;
 
 namespace ProductManagement.Application.Handlers
 {
-    public class QueryGetProductByIdHandler
+    public class QueryGetProductByIdHandler : IRequestHandler<QueryGetProductById, ProductResponse>
     {
         private readonly IProductRepository _productRepository;
         private readonly IMapper _mapper;
@@ -13,9 +15,9 @@ namespace ProductManagement.Application.Handlers
             _productRepository = productRepository;
             _mapper = mapper;
         }
-        public async Task<ProductResponse> Handle(Guid id)
+        public async Task<ProductResponse> Handle(QueryGetProductById command, CancellationToken cancellationToken)
         {
-            var result = await _productRepository.GetProductById(id);
+            var result = await _productRepository.GetProductById(command.Id);
             return _mapper.Map<ProductResponse>(result);
         }
     }
