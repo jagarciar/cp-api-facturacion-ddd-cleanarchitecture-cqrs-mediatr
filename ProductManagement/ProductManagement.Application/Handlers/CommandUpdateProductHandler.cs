@@ -7,7 +7,7 @@ using ProductManagement.Application.Interfaces;
 
 namespace ProductManagement.Application.Handlers
 {
-    public class CommandUpdateProductHandler : IRequestHandler<CommandUpdateProduct, ProductResponse>
+    public class CommandUpdateProductHandler : IRequestHandler<CommandUpdateProduct, ProductResponse?>
     {
         private readonly IProductRepository _productRepository;
         private readonly IMapper _mapper;
