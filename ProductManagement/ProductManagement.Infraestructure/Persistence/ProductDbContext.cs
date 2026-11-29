@@ -17,10 +17,11 @@ namespace ProductManagement.Infraestructure.Persistence
             modelBuilder.Entity<Product>(entity =>
             {
                 entity.HasKey(e => e.Id);
-                entity.HasIndex(e => e.Name).IsUnique();
+               
                 entity.OwnsOne(e => e.Name, name =>
                 {
                     name.Property(x => x.Value).IsRequired();
+                    name.HasIndex(x => x.Value).IsUnique();
                 });
                 entity.OwnsOne(e => e.Value, value =>
                 {
