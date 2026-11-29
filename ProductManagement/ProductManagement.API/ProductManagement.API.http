@@ -1,6 +1,17 @@
-@ProductManagement.API_HostAddress = http://localhost:5194
+@ProductManagement.API_HostAddress = http://localhost:5194/api
 
-GET {{ProductManagement.API_HostAddress}}/weatherforecast/
+### Obtener los productos
+GET {{ProductManagement.API_HostAddress}}/product/
 Accept: application/json
 
-###
+### Crear un producto
+POST {{ProductManagement.API_HostAddress}}/product/
+Content-Type: application/json
+
+{
+  "Name": "Azucar",
+  "ProductionDate": "2023-06-01",
+  "ExpirationDate": "2024-06-01",
+  "Value": 10.50,
+  "Type": 1
+}
