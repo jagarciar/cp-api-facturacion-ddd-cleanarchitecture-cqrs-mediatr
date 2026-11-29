@@ -1,7 +1,10 @@
-﻿namespace ProductManagement.Application.Queries
+﻿using MediatR;
+using ProductManagement.Application.DTOs;
+
+namespace ProductManagement.Application.Queries
 {
     public record QueryGetProductById
     (
         Guid id
-    );
+    ): IRequest<ProductResponse>;
 }

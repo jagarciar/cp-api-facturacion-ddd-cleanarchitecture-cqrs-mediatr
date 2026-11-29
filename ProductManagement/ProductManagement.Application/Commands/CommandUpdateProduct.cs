@@ -1,4 +1,6 @@
-﻿using ProductManagement.Domain.ValueObjects;
+﻿using MediatR;
+using ProductManagement.Application.DTOs;
+using ProductManagement.Domain.ValueObjects;
 
 namespace ProductManagement.Application.Commands
 {
@@ -10,5 +12,5 @@ namespace ProductManagement.Application.Commands
         DateOnly ExpirationDate,
         ProductType Type,
         decimal Value
-    );
+    ):IRequest<ProductResponse>;
 }
