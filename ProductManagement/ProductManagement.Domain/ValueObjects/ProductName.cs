@@ -12,7 +12,11 @@ namespace ProductManagement.Domain.ValueObjects
             {
                 throw new ExceptionDomain("Product name cannot be null or empty.");
             }
-            Value = value.Trim().Replace(" ", "");
+            if (value.Any(char.IsWhiteSpace))
+            {
+                throw new ExceptionDomain("Product name cannot contain whitespace.");
+            }
+            Value = value;
         }
     }
 }
