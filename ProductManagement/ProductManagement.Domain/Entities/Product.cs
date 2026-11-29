@@ -33,7 +33,7 @@ namespace ProductManagement.Domain.Entities
             Type = type;
         }
 
-        public void Validate(DateOnly productionDate, DateOnly expirationDate, ProductName name, ProductValue value, ProductType type)
+        private void Validate(DateOnly productionDate, DateOnly expirationDate, ProductName name, ProductValue value, ProductType type)
         {
             if(name is null)
             {
@@ -47,7 +47,7 @@ namespace ProductManagement.Domain.Entities
             {
                 throw new ExceptionDomain("Invalid product type.");
             }
-            if(productionDate > expirationDate)
+            if(productionDate >= expirationDate)
             {
                 throw new ExceptionDomain("Production date cannot be greater than expiration date.");
             }

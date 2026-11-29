@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using ProductManagement.Application.Commands;
 using ProductManagement.Application.DTOs;
+using ProductManagement.Application.Exceptions;
 using ProductManagement.Application.Interfaces;
 
 namespace ProductManagement.Application.Handlers
@@ -18,7 +19,12 @@ namespace ProductManagement.Application.Handlers
 
         public async Task<ProductResponse> Handle(CommandUpdateProduct command)
         {
-            var product = _mapper.Map<ProductManagement.Domain.Entities.Product>(command);
+            var product = await _productRepository.GetProductById(command.Id);
+            if (product == null)
+            {
+                throw new ExceptionApplication("Product not found.");
+            }
+            product.Update(command.ProductionDate, command.ExpirationDate, new Domain.ValueObjects.ProductName(command.Name), new Domain.ValueObjects.ProductValue(command.Value), command.Type);
             var result = await _productRepository.UpdateProduct(product);
             return _mapper.Map<ProductResponse>(result);
         }

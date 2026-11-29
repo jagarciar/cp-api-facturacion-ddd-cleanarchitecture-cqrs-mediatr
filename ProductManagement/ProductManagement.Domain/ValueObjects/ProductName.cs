@@ -12,7 +12,7 @@ namespace ProductManagement.Domain.ValueObjects
             {
                 throw new ExceptionDomain("Product name cannot be null or empty.");
             }
-            Value = value.Trim();
+            Value = value.Trim().Replace(" ", "");
         }
     }
 }
