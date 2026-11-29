@@ -7,11 +7,12 @@ namespace ProductManagement.Application
     {
         public static IServiceCollection AddApplication(this IServiceCollection services)
         {
-            services.AddScoped<CommandCreateProductHandler>();
-            services.AddScoped<CommandDeleteProductHandler>();
-            services.AddScoped<QueryGetAllProductsHandler>();
-            services.AddScoped<QueryGetProductByIdHandler>();
-            services.AddScoped<CommandUpdateProductHandler>();
+            //services.AddScoped<CommandCreateProductHandler>();
+            //services.AddScoped<CommandDeleteProductHandler>();
+            //services.AddScoped<QueryGetAllProductsHandler>();
+            //services.AddScoped<QueryGetProductByIdHandler>();
+            //services.AddScoped<CommandUpdateProductHandler>();
+            services.AddMediatR(cfg => cfg.RegisterServicesFromAssembly(typeof(DependencyInjection).Assembly));
             services.AddAutoMapper(cfg=>{ },
             typeof(DependencyInjection));
             return services;

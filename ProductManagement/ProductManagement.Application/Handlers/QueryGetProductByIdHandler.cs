@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using MediatR;
 using ProductManagement.Application.DTOs;
+using ProductManagement.Application.Exceptions;
 using ProductManagement.Application.Interfaces;
 using ProductManagement.Application.Queries;
 
@@ -18,6 +19,10 @@ namespace ProductManagement.Application.Handlers
         public async Task<ProductResponse> Handle(QueryGetProductById command, CancellationToken cancellationToken)
         {
             var result = await _productRepository.GetProductById(command.Id);
+            if (result == null)
+            {
+                throw new ExceptionApplication("Product not found.");
+            }
             return _mapper.Map<ProductResponse>(result);
         }
     }
