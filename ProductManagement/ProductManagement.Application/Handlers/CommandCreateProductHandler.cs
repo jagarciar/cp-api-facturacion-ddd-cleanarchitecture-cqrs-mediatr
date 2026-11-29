@@ -20,7 +20,7 @@ namespace ProductManagement.Application.Handlers
         public async Task<ProductResponse> Handle(CommandCreateProduct command, CancellationToken cancellationToken)
         {
             var product = _mapper.Map<ProductManagement.Domain.Entities.Product>(command);
-            var result = await _productRepository.CreateProduct(product);
+            var result = await _productRepository.CreateProduct(product, cancellationToken);
             return _mapper.Map<ProductResponse>(result);
         }
 

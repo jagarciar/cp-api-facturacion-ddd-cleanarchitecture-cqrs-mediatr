@@ -22,7 +22,7 @@ namespace ProductManagement.Application.Handlers
 
         public async Task<List<ProductResponse>> Handle(QueryGetAllProducts command, CancellationToken cancellationToken)
         {
-            var result = await _productRepository.GetAllProducts();
+            var result = await _productRepository.GetAllProducts(cancellationToken);
             return _mapper.Map<List<ProductResponse>>(result);
         }
     }

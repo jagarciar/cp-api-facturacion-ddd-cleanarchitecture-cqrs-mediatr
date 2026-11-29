@@ -15,7 +15,7 @@ namespace ProductManagement.Application.Handlers
 
         public async Task<bool> Handle(CommandDeleteProduct command, CancellationToken cancellationToken)
         {
-            return await _productRepository.DeleteProduct(command.Id);
+            return await _productRepository.DeleteProduct(command.Id, cancellationToken);
         }
 
     }

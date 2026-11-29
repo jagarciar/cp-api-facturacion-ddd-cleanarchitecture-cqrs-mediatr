@@ -20,13 +20,13 @@ namespace ProductManagement.Application.Handlers
 
         public async Task<ProductResponse> Handle(CommandUpdateProduct command, CancellationToken cancellationToken)
         {
-            var product = await _productRepository.GetProductById(command.Id);
+            var product = await _productRepository.GetProductById(command.Id, cancellationToken);
             if (product == null)
             {
                 throw new ExceptionApplication("Product not found.");
             }
             product.Update(command.ProductionDate, command.ExpirationDate, new Domain.ValueObjects.ProductName(command.Name), new Domain.ValueObjects.ProductValue(command.Value), command.Type);
-            var result = await _productRepository.UpdateProduct(product);
+            var result = await _productRepository.UpdateProduct(product, cancellationToken);
             return _mapper.Map<ProductResponse>(result);
         }
 
